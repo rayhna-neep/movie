@@ -1,23 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import NavBar from "./NavBar";
+import MovieList from "./MovieList";
+import moviesData from "./movies";
+import AddMovie from "./AddMovie";
 
-function App() {
+import "./App.css";
+
+function App() {  
+  const [movies, setMovies] = useState(moviesData);
+  const [filter, setFilter] = useState({ title: "", rate: 0 });
+
+  const addMovie = (newMovie) => setMovies([...movies, newMovie]);
+
+  const filteredMovies = movies.filter(
+    (movie) =>
+      movie.name.toLowerCase().includes(filter.title.toLowerCase()) &&
+      movie.rating >= filter.rate
+  );
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <NavBar setFilter={setFilter} />
+      <MovieList movies={filteredMovies} />
+      <AddMovie addMovie={addMovie} />
     </div>
   );
 }
